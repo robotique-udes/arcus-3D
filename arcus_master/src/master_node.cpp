@@ -18,12 +18,18 @@ MasterNode::MasterNode():
 
     // Lowest priority value wins; set per source in config/master_node.yaml.
     addDriveSource("controller", ErrorCode::CONTROLLER);
+    addDriveSource("pure_pursuit", ErrorCode::PURE_PURSUIT);
 
     const auto driveTopic = this->declare_parameter<std::string>("drive_topic", "/drive");
     const auto deadmanTopic = this->declare_parameter<std::string>("deadman_topic", "/deadman_active");
     const auto nodeErrorTopic = this->declare_parameter<std::string>("node_error_topic", "/node_error_code");
     const auto masterErrorTopic = this->declare_parameter<std::string>("master_error_topic", "/master_error_code");
     const auto heartbeatTopic = this->declare_parameter<std::string>("master_heartbeat_topic", "/master_heartbeat");
+    _deadmanRequired = this->declare_parameter<bool>("deadman_required", true);
+    if (!_deadmanRequired)
+    {
+        RCLCPP_WARN(this->get_logger(), "Deadman disabled: drive commands are forwarded without the deadman held");
+    }
     const auto heartbeatTimeoutMs = this->declare_parameter<int>("heartbeat_timeout_ms", 300);
     _heartbeatTimeoutNs = static_cast<uint64_t>(std::max<int64_t>(heartbeatTimeoutMs, 0)) * 1000000ULL;
 
@@ -96,7 +102,7 @@ bool MasterNode::isReady(const DriveSource& source) const
 
 const MasterNode::DriveSource* MasterNode::selectDriveSource() const
 {
-    if (!_deadmanActive)
+    if (_deadmanRequired && !_deadmanActive)
     {
         return nullptr;
     }

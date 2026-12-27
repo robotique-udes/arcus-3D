@@ -4,6 +4,9 @@ arcus:
       controller:
         priority: 0
         drive_topic: /controller/drive
+      pure_pursuit:
+        priority: 1
+        drive_topic: /pure_pursuit/drive
 
       drive_topic: /drive
       deadman_topic: /deadman_active

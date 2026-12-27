@@ -45,6 +45,7 @@ class MasterNode : public rclcpp::Node
     std::array<bool, SOURCE_COUNT> _nodeOnline{};
     bool _lastPublishedNoErrors = false;
     bool _deadmanActive = false;
+    bool _deadmanRequired = true;
     uint64_t _heartbeatTimeoutNs = 300000000ULL;
 
     rclcpp::TimerBase::SharedPtr _mainLoopTimer;
