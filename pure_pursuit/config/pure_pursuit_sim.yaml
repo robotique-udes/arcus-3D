@@ -1,0 +1,4 @@
+/arcus/pure_pursuit:
+  ros__parameters:
+    waypoints_frame: world
+    speed_max: 5.0
