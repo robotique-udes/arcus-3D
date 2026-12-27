@@ -1,0 +1,13 @@
+arcus:
+  master_node:
+    ros__parameters:
+      controller:
+        priority: 0
+        drive_topic: /controller/drive
+
+      drive_topic: /drive
+      deadman_topic: /deadman_active
+      node_error_topic: /node_error_code
+      master_error_topic: /master_error_code
+      master_heartbeat_topic: /master_heartbeat
+      heartbeat_timeout_ms: 300
