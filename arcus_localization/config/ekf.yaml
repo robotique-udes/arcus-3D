@@ -1,0 +1,53 @@
+# robot_localization EKF: odom -> base_link for the Arcus 3D car (launch/localization.launch.py).
+# Same inputs on the car and in the sim. Output: /odometry/filtered (RTAB-Map's odometry).
+#
+# Config vectors: [x, y, z, roll, pitch, yaw, vx, vy, vz, vroll, vpitch, vyaw, ax, ay, az]
+ekf_filter_node:
+  ros__parameters:
+    frequency: 50.0
+    sensor_timeout: 0.1
+    two_d_mode: false            # 3D tracks: hills, banking, ramps
+    publish_tf: true             # odom -> base_link (no other node may publish it)
+
+    map_frame: map
+    odom_frame: odom
+    base_link_frame: base_link
+    world_frame: odom
+
+    # Wheel odometry (vesc_to_odom on the car, the bridge's /odom in the sim).
+    odom0: /odom
+    # Speed along x; an Ackermann car does not slide sideways or lift, so vy = vz = 0 is fused too.
+    odom0_config: [false, false, false,
+                   false, false, false,
+                   true,  true,  true,
+                   false, false, false,
+                   false, false, false]
+    odom0_differential: false
+    odom0_relative: false
+
+    # ZED X visual-inertial odometry: orientation only, differential (turned into rates, so
+    # its drift and relocalization jumps do not pull the filter). Its position is of
+    # zed_camera_link, 0.32 m ahead of base_link, and robot_localization does not correct
+    # poses for that lever arm: fusing it would add a sideways speed in every turn.
+    odom1: /zed/zed_node/odom
+    odom1_config: [false, false, false,
+                   true,  true,  true,
+                   false, false, false,
+                   false, false, false,
+                   false, false, false]
+    odom1_differential: true
+    odom1_relative: false
+
+    # Car IMU (VESC remapped to /imu/data on the car, the bridge's /imu/data in the sim):
+    # angular rates and forward acceleration.
+    imu0: /imu/data
+    imu0_config: [false, false, false,
+                  false, false, false,
+                  false, false, false,
+                  true,  true,  true,
+                  true,  false, false]
+    imu0_differential: false
+    imu0_relative: false
+    imu0_remove_gravitational_acceleration: true
+
+    print_diagnostics: true

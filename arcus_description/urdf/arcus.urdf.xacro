@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+  The Arcus 3D car: one robot model for arcus-onboard (the real car) and arcus-simulation.
+  Both load it through launch/description.launch.py, so they publish the same frames.
+
+  Frame tree (all fixed except the wheels, steering and suspension, which follow /joint_states):
+
+    base_link (rear axle centre, at wheel-centre height; x forward, z up)
+    ├── chassis ── steering, suspension and wheel links (urdf/car.urdf, generated from the sim)
+    ├── imu_link              VESC IMU
+    ├── zed_camera_link       ZED X (zed_description); its camera frames hang below it
+    └── ext_imu_link          optional external IMU (external_imu:=true)
+
+  Not in here, because the sensor drivers publish them: zed_left_camera_frame -> zed_imu_link
+  (the ZED's factory calibration) and, in the sim only, base_link -> laser.
+  odom -> base_link and map -> odom come from localization, not from this model.
+-->
+<robot name="arcus" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="external_imu" default="false"/>
+  <xacro:arg name="external_imu_xyz" default="0 0 0.05"/>
+  <xacro:arg name="external_imu_rpy" default="0 0 0"/>
+
+  <!-- Car body, wheels, steering and suspension. Joint names match the sim's /joint_states. -->
+  <xacro:include filename="$(find arcus_description)/urdf/car.urdf"/>
+
+  <!-- Sensor mounts in base_link, read from the sim model's sites (vehicle.xml).
+       Measure them on the real car and change them here, then in vehicle.xml, so the sim follows. -->
+  <xacro:property name="imu_xyz" value="0.007 0 0.052"/>
+  <!-- Point midway between the ZED X lenses (the sim's "zed" camera). -->
+  <xacro:property name="zed_lens_mid_x" value="0.334105"/>
+  <xacro:property name="zed_lens_mid_z" value="0.059929"/>
+  <!-- ZED X: zed_camera_link is the 1/4" thread under the housing; the lens midpoint is
+       optical_offset_x ahead of it and half the height (0.032 m) above it (zed_macro.urdf.xacro). -->
+  <xacro:property name="zedx_optical_offset_x" value="0.0122"/>
+  <xacro:property name="zedx_half_height" value="0.016"/>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_link"/>
+    <origin xyz="${imu_xyz}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:include filename="$(find zed_description)/urdf/zed_macro.urdf.xacro"/>
+  <xacro:zed_camera name="zed" model="zedx">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </xacro:zed_camera>
+  <joint name="zed_mount_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="zed_camera_link"/>
+    <origin xyz="${zed_lens_mid_x - zedx_optical_offset_x} 0 ${zed_lens_mid_z - zedx_half_height}" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:if value="$(arg external_imu)">
+    <!-- Placeholder pose: pass the measured mount with external_imu_xyz / external_imu_rpy. -->
+    <link name="ext_imu_link"/>
+    <joint name="ext_imu_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="ext_imu_link"/>
+      <origin xyz="$(arg external_imu_xyz)" rpy="$(arg external_imu_rpy)"/>
+    </joint>
+  </xacro:if>
+</robot>

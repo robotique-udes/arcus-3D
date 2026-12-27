@@ -1,0 +1,443 @@
+<?xml version="1.0"?>
+<!-- GENERATED from the sim MuJoCo model (roboracer_sim models/vehicle.xml) by
+     arcus-simulation urdf_export.py. Do not edit: run scripts/regenerate_car_urdf.sh. -->
+<robot name="roboracer_car">
+  <link name="base_link"/>
+  <joint name="chassis_fixed" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0.1625 0 0" rpy="0 -0 0"/>
+  </joint>
+  <link name="chassis">
+    <visual>
+      <origin xyz="0.008 0 -0.0025" rpy="0 -1.5708 -3.14159"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/chassis_Battery.stl"/></geometry>
+      <material name="m2"><color rgba="0.3 0.3 0.34 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.1275 -0.045 0.002" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/chassis_Servo.stl"/></geometry>
+      <material name="m3"><color rgba="0.1 0.1 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.049 -0.02 0.002" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/chassis_Motor.stl"/></geometry>
+      <material name="m4"><color rgba="0.15 0.3 0.7 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.000913458 -5.46529e-07 -0.00743456" rpy="3.13966 -1.56569 0.00193442"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_tub.stl"/></geometry>
+      <material name="m5"><color rgba="0.16 0.16 0.18 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.035839 -1.16392e-06 -0.000147307" rpy="0.00110879 -1.56519 3.14048"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_bumpers.stl"/></geometry>
+      <material name="m6"><color rgba="0.08 0.08 0.08 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0017647 0.00132856 0.0112295" rpy="1.47746 -1.56617 1.67262"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_0.stl"/></geometry>
+      <material name="m7"><color rgba="0.45 0.45 0.48 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0043096 -0.000392051 0.0285398" rpy="3.05042 -1.52988 0.0879175"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_1.stl"/></geometry>
+      <material name="m8"><color rgba="0.12 0.12 0.13 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.00112541 -9.33322e-06 0.0234767" rpy="3.124 -1.54617 0.0177182"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_2.stl"/></geometry>
+      <material name="m9"><color rgba="0.58 0.58 0.62 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0269166 -0.000524431 0.0151586" rpy="2.93212 -1.55339 0.211865"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_3.stl"/></geometry>
+      <material name="m10"><color rgba="0.86 0.86 0.88 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0269792 -2.6906e-05 0.0279772" rpy="3.11781 -1.53854 0.0281293"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_4.stl"/></geometry>
+      <material name="m11"><color rgba="0.62 0.08 0.08 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0257139 -0.000320433 0.0113909" rpy="2.77741 -1.55749 0.366007"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_5.stl"/></geometry>
+      <material name="m12"><color rgba="0.82 0.82 0.84 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.000882708 0.000620933 -0.00574096" rpy="0.435833 -1.56869 2.70071"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_6.stl"/></geometry>
+      <material name="m13"><color rgba="0.11 0.11 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0147799 -1.37751e-06 0.00123608" rpy="-7.18372e-06 -1.56821 3.14159"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_7.stl"/></geometry>
+      <material name="m14"><color rgba="0.62 0.62 0.64 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.00519268 3.46461e-07 0.00238283" rpy="1.66002e-05 -1.56228 -3.14159"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_8.stl"/></geometry>
+      <material name="m15"><color rgba="0.14 0.14 0.15 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0509711 0.00131497 0.0611036" rpy="1.40045 -1.485 1.88226"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_0.stl"/></geometry>
+      <material name="m16"><color rgba="0.18 0.18 0.18 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0484155 0.0273732 0.0596629" rpy="-1.84546 -1.50212 -1.40296"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_1.stl"/></geometry>
+      <material name="m17"><color rgba="0.75 0.7 0.4 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0462069 0.0276738 0.0643848" rpy="1.47917 -1.55717 1.661"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_2.stl"/></geometry>
+      <material name="m18"><color rgba="0.1 0.3 0.15 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0458939 0.02948 0.077296" rpy="0 -1.5708 -3.13966"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_3.stl"/></geometry>
+      <material name="m19"><color rgba="0.35 0.35 0.38 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.048 0.01 0.0548991" rpy="0 -1.5708 -3.14159"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_4.stl"/></geometry>
+      <material name="m20"><color rgba="0.15 0.15 0.15 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0507675 0.0140046 0.057207" rpy="1.26489 -1.56979 1.9838"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_jetson_5.stl"/></geometry>
+      <material name="m21"><color rgba="0.08 0.38 0.18 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0254453 -0.000134824 0.0286466" rpy="3.10927 -1.53416 0.0327966"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_hardware_0.stl"/></geometry>
+      <material name="m22"><color rgba="0.72 0.72 0.74 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0490118 1.68843e-05 0.0488412" rpy="3.14159 -1.57077 -1.57086"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_hardware_1.stl"/></geometry>
+      <material name="m23"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0454503 0.0167821 0.0490202" rpy="1.97603 -1.56907 1.14665"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_hardware_2.stl"/></geometry>
+      <material name="m24"><color rgba="0.92 0.92 0.9 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.0375813 0.0021249 0.0414977" rpy="0.668064 -1.57057 2.50579"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_plate_0.stl"/></geometry>
+      <material name="m25"><color rgba="0.78 0.8 0.82 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.137827 -1.44796e-06 0.05578" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_0.stl"/></geometry>
+      <material name="m26"><color rgba="0.7 0.7 0.7 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.172512 -3.09694e-06 0.0599089" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_1.stl"/></geometry>
+      <material name="m27"><color rgba="0.25 0.25 0.25 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.145927 0.00122192 0.0595296" rpy="1.5727 0.0539357 -0.00321792"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_2.stl"/></geometry>
+      <material name="m28"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.161886 6.11107e-05 0.0599283" rpy="0 -1.57074 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_3.stl"/></geometry>
+      <material name="m29"><color rgba="0.03 0.03 0.05 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.141145 -0.000497879 0.0600155" rpy="1.56737 -0.00078591 -0.000985832"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_4.stl"/></geometry>
+      <material name="m30"><color rgba="0.22 0.22 0.24 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="0.15792 0.000510295 0.0597405" rpy="1.56595 -0.160386 0.00186772"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_zedx_5.stl"/></geometry>
+      <material name="m31"><color rgba="0.12 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.03425 -0.0365 0.0802351" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_power_0.stl"/></geometry>
+      <material name="m32"><color rgba="0.8 0.12 0.12 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0334365 -0.0077778 0.0752884" rpy="0.612851 -1.54985 0.888884"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_power_1.stl"/></geometry>
+      <material name="m33"><color rgba="0.18 0.18 0.18 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0344147 0.00986069 0.0697879" rpy="1.5708 -1.56983 0.02103"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_power_2.stl"/></geometry>
+      <material name="m34"><color rgba="0.1 0.18 0.45 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.12286 -4.84692e-18 0.169431" rpy="3.14159 -0.80259 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/rear_wing_planes.stl"/></geometry>
+      <material name="m35"><color rgba="0.08 0.08 0.09 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.127384 -5.84514e-18 0.138599" rpy="0 -0.75815 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/rear_wing_endplates.stl"/></geometry>
+      <material name="m36"><color rgba="0.78 0.08 0.1 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.1445 4.891e-10 0.136623" rpy="0 -1.5708 1.53992"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/rear_wing_logo.stl"/></geometry>
+      <material name="m37"><color rgba="0.95 0.95 0.97 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0741598 -0.00882397 0.053" rpy="0 -1.5708 1.48651"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_vesc_0.stl"/></geometry>
+      <material name="m38"><color rgba="0.8 0.6 0.2 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.0602543 -0.000120155 0.0590145" rpy="0 -1.5708 1.57118"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_vesc_1.stl"/></geometry>
+      <material name="m39"><color rgba="0.08 0.08 0.08 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.06025 -0.000124063 0.05" rpy="0 -1.5708 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_vesc_2.stl"/></geometry>
+      <material name="m40"><color rgba="0.75 0.75 0.78 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.07025 0.03986 0.053" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_vesc_3.stl"/></geometry>
+      <material name="m41"><color rgba="0.1 0.1 0.1 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-0.07625 -0.04014 0.053" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/top_vesc_4.stl"/></geometry>
+      <material name="m42"><color rgba="0.7 0.1 0.1 1"/></material>
+    </visual>
+  </link>
+  <link name="steering_command_body">
+  </link>
+  <link name="suspension_fl">
+    <visual>
+      <origin xyz="-0.0161763 -0.0402294 -0.000794912" rpy="0.571211 -1.197 0.510829"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_FL_0.stl"/></geometry>
+      <material name="m44"><color rgba="0.62 0.62 0.64 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-9.39147e-05 -0.0220711 0.00081814" rpy="0.157297 -0.109363 -0.0173095"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_FL_1.stl"/></geometry>
+      <material name="m45"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_fl_steer_link">
+    <visual>
+      <origin xyz="-0.00605489 -0.0191092 -0.000637158" rpy="1.47389 0.0568268 2.08077"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_steer_FL_0.stl"/></geometry>
+      <material name="m46"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_fl">
+    <visual>
+      <origin xyz="-2.18202e-06 -0.000383219 8.95005e-06" rpy="1.92808 -0.00057168 1.57026"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_left_tire.stl"/></geometry>
+      <material name="m47"><color rgba="0.06 0.06 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-8.13245e-08 0.000209569 8.21831e-10" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_left_rim.stl"/></geometry>
+      <material name="m48"><color rgba="0.82 0.82 0.84 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-2.77506e-06 -0.00668007 2.46634e-05" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_FL_0.stl"/></geometry>
+      <material name="m49"><color rgba="0.72 0.72 0.74 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-4.32877e-06 -0.0161922 4.01602e-05" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_FL_1.stl"/></geometry>
+      <material name="m50"><color rgba="0.45 0.45 0.48 1"/></material>
+    </visual>
+  </link>
+  <link name="suspension_fr">
+    <visual>
+      <origin xyz="-0.0162444 0.0402299 -0.000730119" rpy="2.5644 -1.19463 -0.503617"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_FR_0.stl"/></geometry>
+      <material name="m52"><color rgba="0.62 0.62 0.64 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-9.62755e-05 0.0220297 0.000850918" rpy="-0.154374 -0.109261 0.0169669"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_FR_1.stl"/></geometry>
+      <material name="m53"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_fr_steer_link">
+    <visual>
+      <origin xyz="-0.00606419 0.019071 -0.000604217" rpy="1.47538 -0.0585721 1.06098"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_steer_FR_0.stl"/></geometry>
+      <material name="m54"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_fr">
+    <visual>
+      <origin xyz="-2.18202e-06 0.000383219 -8.95005e-06" rpy="1.21351 -0.00057168 1.57134"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_right_tire.stl"/></geometry>
+      <material name="m55"><color rgba="0.06 0.06 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-8.13245e-08 -0.000209569 -8.21831e-10" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_right_rim.stl"/></geometry>
+      <material name="m56"><color rgba="0.82 0.82 0.84 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-1.99041e-06 0.00672653 1.76899e-05" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_FR_0.stl"/></geometry>
+      <material name="m57"><color rgba="0.72 0.72 0.74 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-7.01673e-06 0.0159332 6.11259e-05" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_FR_1.stl"/></geometry>
+      <material name="m58"><color rgba="0.45 0.45 0.48 1"/></material>
+    </visual>
+  </link>
+  <link name="suspension_bl">
+    <visual>
+      <origin xyz="6.16449e-19 -0.0129502 -0.0130371" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_RL_0.stl"/></geometry>
+      <material name="m60"><color rgba="0.62 0.62 0.64 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-2.34452e-08 -0.0168613 0.00140226" rpy="0 -0.372887 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_RL_1.stl"/></geometry>
+      <material name="m61"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_bl">
+    <visual>
+      <origin xyz="-2.18202e-06 -0.000383219 8.95005e-06" rpy="1.92808 -0.00057168 1.57026"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_left_tire.stl"/></geometry>
+      <material name="m62"><color rgba="0.06 0.06 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-8.13245e-08 0.000209569 8.21831e-10" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_left_rim.stl"/></geometry>
+      <material name="m63"><color rgba="0.82 0.82 0.84 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-4.47126e-12 -0.00667797 1.71094e-11" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_RL_0.stl"/></geometry>
+      <material name="m64"><color rgba="0.72 0.72 0.74 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="1.6006e-07 -0.0161535 1.61884e-07" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_RL_1.stl"/></geometry>
+      <material name="m65"><color rgba="0.45 0.45 0.48 1"/></material>
+    </visual>
+  </link>
+  <link name="suspension_br">
+    <visual>
+      <origin xyz="-8.53782e-19 0.0129502 -0.0130371" rpy="1.5708 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_RR_0.stl"/></geometry>
+      <material name="m67"><color rgba="0.62 0.62 0.64 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="2.34355e-08 0.0168613 0.00140226" rpy="0 0.372887 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_susp_RR_1.stl"/></geometry>
+      <material name="m68"><color rgba="0.14 0.14 0.16 1"/></material>
+    </visual>
+  </link>
+  <link name="wheel_br">
+    <visual>
+      <origin xyz="-2.18202e-06 0.000383219 -8.95005e-06" rpy="1.21351 -0.00057168 1.57134"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_right_tire.stl"/></geometry>
+      <material name="m69"><color rgba="0.06 0.06 0.06 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-8.13245e-08 -0.000209569 -8.21831e-10" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheel_right_rim.stl"/></geometry>
+      <material name="m70"><color rgba="0.82 0.82 0.84 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="3.50218e-12 0.00667797 -1.53996e-11" rpy="0 -0 1.5708"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_RR_0.stl"/></geometry>
+      <material name="m71"><color rgba="0.72 0.72 0.74 1"/></material>
+    </visual>
+    <visual>
+      <origin xyz="-3.74325e-07 0.0161529 -3.86575e-07" rpy="1.5708 -0 0"/>
+      <geometry><mesh filename="package://arcus_description/meshes/car/detail_wheelhub_RR_1.stl"/></geometry>
+      <material name="m72"><color rgba="0.45 0.45 0.48 1"/></material>
+    </visual>
+  </link>
+  <joint name="steering_command" type="revolute">
+    <parent link="chassis"/>
+    <child link="steering_command_body"/>
+    <origin xyz="0.1625 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.4189" upper="0.4189" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_fl_suspension" type="prismatic">
+    <parent link="chassis"/>
+    <child link="suspension_fl"/>
+    <origin xyz="0.1625 0.113 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.03" upper="0.025" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_fl_steering" type="revolute">
+    <parent link="suspension_fl"/>
+    <child link="wheel_fl_steer_link"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.494562" upper="0.494562" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_fl_throttle" type="continuous">
+    <parent link="wheel_fl_steer_link"/>
+    <child link="wheel_fl"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="wheel_fr_suspension" type="prismatic">
+    <parent link="chassis"/>
+    <child link="suspension_fr"/>
+    <origin xyz="0.1625 -0.113 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.03" upper="0.025" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_fr_steering" type="revolute">
+    <parent link="suspension_fr"/>
+    <child link="wheel_fr_steer_link"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.494562" upper="0.494562" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_fr_throttle" type="continuous">
+    <parent link="wheel_fr_steer_link"/>
+    <child link="wheel_fr"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="wheel_bl_suspension" type="prismatic">
+    <parent link="chassis"/>
+    <child link="suspension_bl"/>
+    <origin xyz="-0.1625 0.113 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.03" upper="0.025" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_bl_throttle" type="continuous">
+    <parent link="suspension_bl"/>
+    <child link="wheel_bl"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+  <joint name="wheel_br_suspension" type="prismatic">
+    <parent link="chassis"/>
+    <child link="suspension_br"/>
+    <origin xyz="-0.1625 -0.113 0" rpy="0 -0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.03" upper="0.025" effort="100" velocity="10"/>
+  </joint>
+  <joint name="wheel_br_throttle" type="continuous">
+    <parent link="suspension_br"/>
+    <child link="wheel_br"/>
+    <origin xyz="0 0 0" rpy="0 -0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+</robot>
