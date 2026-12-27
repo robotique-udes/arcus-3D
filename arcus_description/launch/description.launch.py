@@ -38,6 +38,13 @@ def generate_launch_description():
         [
             DeclareLaunchArgument("use_sim_time", default_value="false"),
             DeclareLaunchArgument(
+                "ignore_timestamp",
+                default_value="false",
+                description="Publish the joint TFs on every /joint_states message instead of "
+                "throttling them to 20 Hz (the sim passes true, or RViz draws the wheels from an "
+                "older base_link pose and they trail the car)",
+            ),
+            DeclareLaunchArgument(
                 "external_imu", default_value="false", description="Add ext_imu_link (external IMU)"
             ),
             DeclareLaunchArgument(
@@ -56,6 +63,9 @@ def generate_launch_description():
                         "robot_description": robot_description,
                         "use_sim_time": ParameterValue(
                             LaunchConfiguration("use_sim_time"), value_type=bool
+                        ),
+                        "ignore_timestamp": ParameterValue(
+                            LaunchConfiguration("ignore_timestamp"), value_type=bool
                         ),
                     }
                 ],
