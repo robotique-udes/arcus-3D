@@ -1,8 +1,5 @@
 #!/bin/bash
-# Regenerate urdf/car.urdf and meshes/car/ from the sim's MuJoCo car (roboracer_sim models/vehicle.xml),
-# after the car model changes in arcus-simulation. Runs the exporter in the sim's Docker image.
-#
-#   ./scripts/regenerate_car_urdf.sh [path/to/arcus-simulation]
+# Usage: ./scripts/regenerate_car_urdf.sh [path/to/arcus-simulation]
 set -euo pipefail
 
 PKG_DIR="$(cd "$(dirname "$0")/.." && pwd)"

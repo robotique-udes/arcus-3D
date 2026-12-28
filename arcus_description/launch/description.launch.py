@@ -1,14 +1,3 @@
-"""robot_state_publisher for the Arcus 3D car: /robot_description and the car's fixed frames.
-
-Included by arcus-onboard (arcus_onboard_bringup) and arcus-simulation (roboracer_bridge), so
-the real car and the sim publish the same robot model and the same TF tree. The moving joints
-(steering, wheels, suspension) follow /joint_states: the sim bridge publishes them in the sim,
-arcus_onboard_bringup's joint_state_estimator on the car.
-
-  ros2 launch arcus_description description.launch.py
-  ros2 launch arcus_description description.launch.py external_imu:=true external_imu_xyz:="0.1 0 0.06"
-"""
-
 import os
 
 from ament_index_python.packages import get_package_share_directory

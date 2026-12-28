@@ -1,8 +1,4 @@
-"""Export a roboracer_sim track's reference line as an x,y,z CSV (sim world frame).
-
-Run with the sim's Python, e.g. in the sim container:
-  cd /sim_ws/src/roboracer_sim && .venv/bin/python /path/to/export_sim_waypoints.py red_bull_ring out.csv
-"""
+"""Usage (sim's Python): cd /sim_ws/src/roboracer_sim && .venv/bin/python export_sim_waypoints.py <track> <out.csv>"""
 
 import sys
 
